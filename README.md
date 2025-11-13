@@ -27,10 +27,10 @@ ResumeSage(updated)/
 ├── index.html # Optional template (if used)
 └── .venv/ # Virtual environment folder
 
-yaml
-Copy code
 
----
+### Here, you can find the trained saved model and the dataset
+https://www.kaggle.com/datasets/noorsaeed/resume-trained-save-model
+https://www.kaggle.com/datasets/gauravduttakiit/resume-dataset
 
 ## ⚙️ Installation Guide (Windows)
 
