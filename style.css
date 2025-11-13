@@ -1,0 +1,114 @@
+/* style.css - ResumeSage styling */
+
+/* Import Google Font (fallback if not available) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+:root{
+  --bg: #0f1724;
+  --card: #0b1220;
+  --muted: #9aa4b2;
+  --accent: #00b4d8;
+  --accent-2: #7c3aed;
+  --glass: rgba(255,255,255,0.03);
+  --radius: 12px;
+}
+
+html, body, [class*="css"] {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+/* Page background */
+.stApp {
+  background: linear-gradient(180deg, rgba(12,18,30,1) 0%, rgba(6,10,20,1) 100%);
+  color: #e6eef6;
+  padding-bottom: 40px;
+}
+
+/* Header */
+.header {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 14px;
+  background: linear-gradient(90deg, rgba(124,58,237,0.12), rgba(0,180,216,0.06));
+  margin-bottom: 18px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+}
+.header h1 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.2px;
+}
+.header p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* App grid layout */
+.app-grid {
+  display: grid;
+  grid-template-columns: 1fr 420px;
+  gap: 18px;
+}
+@media (max-width: 1000px) {
+  .app-grid { grid-template-columns: 1fr; }
+}
+
+/* Cards */
+.card {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius);
+  padding: 18px;
+  box-shadow: 0 8px 24px rgba(2,6,23,0.6);
+  border: 1px solid rgba(255,255,255,0.03);
+}
+.card h3 { margin:0 0 8px 0; font-size:16px; }
+.card p { color: var(--muted); margin:0 0 10px 0; font-size:13px; }
+
+/* Score badge */
+.score-badge {
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.score-circle {
+  width:78px;
+  height:78px;
+  border-radius:50%;
+  background: linear-gradient(135deg,var(--accent), var(--accent-2));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  color:#04111a;
+  font-size:20px;
+  box-shadow: 0 6px 18px rgba(124,58,237,0.16);
+}
+.small-muted { color: var(--muted); font-size:13px; }
+
+/* Keyword chips */
+.chips { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
+.chip {
+  padding:6px 10px;
+  background: rgba(255,255,255,0.03);
+  border-radius:999px;
+  font-size:12px;
+  color: #dbeafe;
+  border:1px solid rgba(255,255,255,0.03);
+}
+
+/* suggestions list */
+.suggest-list { margin:0; padding-left:16px; color:#e6eef6; }
+.suggest-list li { margin-bottom:8px; font-size:14px; color:#dbeafe; }
+
+/* download button styler (Streamlit native style can remain) */
+.download-btn { margin-top:12px; }
+
+/* small table tweaks */
+.stTable td, .stTable th { color: #e6eef6; }
+
+/* Make file uploader look centered in card */
+.uploader-wrap { display:flex; align-items:center; justify-content:center; height:100%; }
