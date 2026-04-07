@@ -1,21 +1,23 @@
 # 🪄 ResumeSage — Smart Resume Analyzer
 
-**ResumeSage** is a Smart Resume Analyzer built with **Streamlit** and **Python** that extracts key details from resumes (PDF/DOCX), compares them against job requirements, and provides matching suggestions and insights.
+ResumeSage is a Streamlit-based machine learning app that analyzes resumes, predicts the candidate's domain, scores resume quality, and gives improvement suggestions based on either:
 
----
+- a past Job Description (JD), or
+- an industry-standard role template from the local dataset.
 
-## 🚀 Features
+It supports resume upload in `PDF`, `DOCX`, and `TXT` formats.
 
-- 📄 Extracts text from **PDF** and **Word (DOCX)** resumes  
-- 🤖 Uses **Machine Learning (scikit-learn)** to match resume content with job descriptions  
-- 📊 Displays results interactively via **Streamlit Dashboard**  
-- 💡 Suggests improvements for better job match scores  
-- 🔍 Supports analyzing multiple resumes (if extended)
+## Features
 
----
+- Predicts resume category using a trained ML model (`clf.pkl` + `tfidf.pkl` + `encoder.pkl`)
+- Computes overall resume quality score
+- Compares resume content against JD keywords (if JD is provided)
+- Suggests missing skills/keywords and actionable improvements
+- Shows template-based comparison when JD is not provided
+- Lets you download a quick text report
+
 
 ## 🧩 Project Structure
-
 ResumeSage(updated)/
 │
 ├── app.py # Main Streamlit app
@@ -27,77 +29,92 @@ ResumeSage(updated)/
 ├── index.html # Optional template (if used)
 └── .venv/ # Virtual environment folder
 
+## Requirements
 
-### Here, you can find the trained saved model and the dataset
-https://www.kaggle.com/datasets/noorsaeed/resume-trained-save-model
-https://www.kaggle.com/datasets/gauravduttakiit/resume-dataset
+- Python `3.10+` recommended
+- Windows PowerShell / Command Prompt/terminal
 
-## ⚙️ Installation Guide (Windows)
+## Setup and Run (Windows PowerShell)
 
-### 1️⃣ Clone or Download
-If downloaded as ZIP, extract it anywhere (e.g. Desktop).
+From the project folder:
 
-### 2️⃣ Open in PowerShell
 ```powershell
-cd "C:\Users\User\Desktop\ResumeSage(updated)"
-3️⃣ Create Virtual Environment
-powershell
-Copy code
-python -m venv .venv
-4️⃣ Activate Environment
-powershell
-Copy code
-.venv\Scripts\activate
-5️⃣ Upgrade pip
-powershell
-Copy code
-python -m pip install --upgrade pip
-6️⃣ Install Dependencies
-powershell
-Copy code
-pip install -r requirements.txt
-If you don’t have requirements.txt, create one with:
-
-powershell
-Copy code
-@"
-streamlit
-PyPDF2
-python-docx
-pandas
-scikit-learn
-numpy
-joblib
-"@ > requirements.txt
-▶️ Run the Application
-powershell
-Copy code
+cd "e:\Backup C Drive\Downloads\ResumeSage"
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+python -m pip install streamlit scikit-learn pandas numpy scipy joblib PyPDF2 python-docx
 streamlit run app.py
-Then open the link shown in the terminal, usually:
-👉 http://localhost:8501
+```
 
-🧠 Tech Stack
-Component	Technology
-Frontend UI	Streamlit
-Backend	Python 3.13 (FastAPI optional)
-Data Handling	pandas, numpy
-Machine Learning	scikit-learn
-PDF/DOCX Parsing	PyPDF2, python-docx
+After startup, Streamlit prints a local URL (usually `http://localhost:8501`).  
+Open it in your browser if it does not open automatically.
 
-📘 Example Usage
-Launch the app.
+## One-Time Setup vs Daily Run
 
-Upload a resume (.pdf or .docx).
+### One-time setup
 
-Provide the target job description.
+```powershell
+cd "e:\Backup C Drive\Downloads\ResumeSage"
+py -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -U pip
+python -m pip install streamlit scikit-learn pandas numpy scipy joblib PyPDF2 python-docx
+```
 
-The system analyzes and shows:
+### Run every time
 
-Match percentage
+```powershell
+cd "e:\Backup C Drive\Downloads\ResumeSage"
+.\.venv\Scripts\Activate.ps1
+streamlit run app.py
+```
 
-Key missing skills
+## How to Use the App
 
-Suggestions for improvement
+1. (Optional) Paste the full Job Description in the JD box
+2. Upload your resume file (`.pdf`, `.docx`, or `.txt`)
+3. View:
+   - predicted expertise/category
+   - resume quality score
+   - JD match and missing keywords (if JD provided)
+   - suggestions and recommendations
+4. Download the quick report
+
+## Troubleshooting
+
+- **PowerShell script execution blocked**
+  - Run:
+    ```powershell
+    Set-ExecutionPolicy -Scope CurrentUser RemoteSigned
+    ```
+  - Then reactivate:
+    ```powershell
+    .\.venv\Scripts\Activate.ps1
+    ```
+
+- **`streamlit` command not found**
+  - Ensure virtual environment is activated, or run:
+    ```powershell
+    .\.venv\Scripts\python -m streamlit run app.py
+    ```
+
+- **Port 8501 already in use**
+  - Run on another port:
+    ```powershell
+    streamlit run app.py --server.port 8502
+    ```
+
+## Notes
+
+- The app depends on local model/data files (`.pkl`, `.csv`) in the project root.
+- If these files are missing or moved, predictions/scoring will fail.
+
+## License
+
+This project currently has no explicit license file. Add a `LICENSE` file if you plan to distribute it publicly.
+
+
 
 🧾 License
 This project is open-source and available for learning and improvement purposes.
